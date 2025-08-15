@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  receiverapp:
+    container_name: receiverapp
+    build:
+      context: .
+      dockerfile: ReceiverApp/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    depends_on:
+      - rabbitmq
+
+  senderapp:
+    container_name: senderapp
+    build:
+      context: .
+      dockerfile: SenderApp/Dockerfile
+    depends_on:
+      - receiverapp
+    stdin_open: true # Keep stdin open for user input
+    tty: true        # Allocate a TTY for the console app
