@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package communication;
+
+service Communicator {
+  rpc SendMessage (MessageRequest) returns (MessageReply);
+}
+
+message MessageRequest {
+  string message = 1;
+}
+
+message MessageReply {
+  string result = 1;
+}
